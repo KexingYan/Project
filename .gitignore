@@ -1,8 +1,6 @@
-# Ignore raw data files
-*.csv
-
-# Or if you later move data into a folder
+# Ignore raw data only
 data/
 
-# Python junk
+# Python cache
 __pycache__/
+*.pyc
