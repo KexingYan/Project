@@ -1,8 +1,11 @@
 import pandas as pd
+from pathlib import Path
 
-# 1. Load datasets
-loans = pd.read_csv("loans.csv")
-country_stats = pd.read_csv("country_stats.csv")
+BASE_DIR = Path(__file__).resolve().parent.parent   # Project/
+DATA_DIR = BASE_DIR / "data"
+
+loans = pd.read_csv(DATA_DIR / "loans.csv")
+country_stats = pd.read_csv(DATA_DIR / "country_stats.csv")
 
 # 2. Pre-merge observation counts
 print("Pre-merge sizes:")

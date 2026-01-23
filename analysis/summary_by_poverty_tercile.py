@@ -1,10 +1,20 @@
 import pandas as pd
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent   # Project/
+DATA_DIR = BASE_DIR / "data"
+
 
 # --------------------
 # 1) Load + merge
 # --------------------
-loans = pd.read_csv("loans.csv", usecols=["loan_id", "loan_amount", "country_code"])
-country_stats = pd.read_csv("country_stats.csv")
+loans = pd.read_csv(
+    DATA_DIR / "loans.csv",
+    usecols=["loan_id", "loan_amount", "country_code"]
+)
+
+country_stats = pd.read_csv(DATA_DIR / "country_stats.csv")
+
 
 merged = loans.merge(country_stats, on="country_code", how="inner")
 
